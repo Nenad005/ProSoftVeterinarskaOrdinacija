@@ -3,6 +3,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package rs.fon.veterinarska.server.forms;
+import java.io.IOException;
+import javax.swing.JOptionPane;
+import rs.fon.veterinarska.server.controller.DBConfigurationController;
+import rs.fon.veterinarska.server.configuration.DBConfiguration;
+
 
 /**
  *
@@ -15,8 +20,38 @@ public class DBConfiguarationForm extends javax.swing.JFrame {
     /**
      * Creates new form DBConfiguarationForm
      */
+    private DBConfigurationController controller;
+    
+    
     public DBConfiguarationForm() {
         initComponents();
+        controller = new DBConfigurationController(this);
+        
+        tfUsername.setPlaceholder("root");
+        tfHost.setPlaceholder("localhost");
+        tfPort.setPlaceholder("3306");
+        tfSchema.setPlaceholder("veterinarska_ordinacija");
+        pfPassword.setEchoChar('*');
+        loadConfiguration();
+    }
+    
+    private void loadConfiguration() {
+        try {
+            DBConfiguration config = DBConfiguration.getInstance();
+
+            tfHost.setPlaceholder(config.getHost());
+            tfPort.setPlaceholder(config.getPort());
+            tfSchema.setPlaceholder(config.getName());
+            tfUsername.setPlaceholder(config.getUser());
+            pfPassword.setText(config.getPassword());
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Učitavanje konfiguracije nije uspelo: " + ex.getMessage(),
+                "Greška",
+                JOptionPane.ERROR_MESSAGE
+            );
+        }
     }
 
     /**
@@ -28,21 +63,162 @@ public class DBConfiguarationForm extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        btnSave = new javax.swing.JButton();
+        btnTestConnection = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
+        btnShow = new javax.swing.JButton();
+        tfUsername = new rs.fon.veterinarska.common.components.JPlaceholderField();
+        pfPassword = new javax.swing.JPasswordField();
+        tfHost = new rs.fon.veterinarska.common.components.JPlaceholderField();
+        tfPort = new rs.fon.veterinarska.common.components.JPlaceholderField();
+        tfSchema = new rs.fon.veterinarska.common.components.JPlaceholderField();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jLabel1.setText("Username :");
+
+        jLabel2.setText("Host adress :");
+
+        jLabel3.setText("Host port :");
+
+        jLabel4.setText("BD schema :");
+
+        btnSave.setText("Save Configuration");
+        btnSave.addActionListener(this::btnSaveActionPerformed);
+
+        btnTestConnection.setText("Test Connection");
+        btnTestConnection.addActionListener(this::btnTestConnectionActionPerformed);
+
+        jLabel5.setText("Password :");
+
+        btnShow.setText("show");
+        btnShow.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                btnShowMousePressed(evt);
+            }
+            public void mouseReleased(java.awt.event.MouseEvent evt) {
+                btnShowMouseReleased(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(btnSave)
+                .addGap(16, 16, 16))
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(29, 29, 29)
+                        .addComponent(jLabel1)
+                        .addGap(14, 14, 14)
+                        .addComponent(tfUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(22, 22, 22)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnTestConnection)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jLabel4)
+                                    .addComponent(jLabel5))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(pfPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(btnShow, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(tfSchema, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(19, 19, 19)
+                        .addComponent(jLabel2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(tfHost, javax.swing.GroupLayout.PREFERRED_SIZE, 332, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(35, 35, 35)
+                        .addComponent(jLabel3)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(tfPort, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(17, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(40, 40, 40)
+                        .addComponent(jLabel1)
+                        .addGap(12, 12, 12))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(tfUsername, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(5, 5, 5)))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(tfHost, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3)
+                    .addComponent(tfPort, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(5, 5, 5)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(tfSchema, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(5, 5, 5)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel5)
+                    .addComponent(btnShow)
+                    .addComponent(pfPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 83, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnSave)
+                    .addComponent(btnTestConnection))
+                .addGap(17, 17, 17))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
+        boolean saved = controller.saveConfiguration(
+            tfHost.getText().trim(), tfPort.getText().trim(), tfSchema.getText().trim(),
+            tfUsername.getText().trim(), new String(pfPassword.getPassword())
+        );
+        if (saved) {
+            loadConfiguration();
+            tfHost.setText("");
+            tfPort.setText("");
+            tfSchema.setText("");
+            tfUsername.setText("");
+        }
+    }//GEN-LAST:event_btnSaveActionPerformed
+
+    private void btnShowMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnShowMousePressed
+        // TODO add your handling code here:
+        
+        pfPassword.setEchoChar((char)0);
+//        System.out.println("Pritisnuo");
+    }//GEN-LAST:event_btnShowMousePressed
+
+    private void btnShowMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnShowMouseReleased
+        // TODO add your handling code here:
+        
+        pfPassword.setEchoChar('*');
+//        System.out.println("pustio");
+    }//GEN-LAST:event_btnShowMouseReleased
+
+    private void btnTestConnectionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTestConnectionActionPerformed
+        controller.testConnection(
+            tfHost.getText().trim(), tfPort.getText().trim(), tfSchema.getText().trim(),
+            tfUsername.getText().trim(), new String(pfPassword.getPassword())
+        );
+    }//GEN-LAST:event_btnTestConnectionActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +246,18 @@ public class DBConfiguarationForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnSave;
+    private javax.swing.JButton btnShow;
+    private javax.swing.JButton btnTestConnection;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JPasswordField pfPassword;
+    private rs.fon.veterinarska.common.components.JPlaceholderField tfHost;
+    private rs.fon.veterinarska.common.components.JPlaceholderField tfPort;
+    private rs.fon.veterinarska.common.components.JPlaceholderField tfSchema;
+    private rs.fon.veterinarska.common.components.JPlaceholderField tfUsername;
     // End of variables declaration//GEN-END:variables
 }
