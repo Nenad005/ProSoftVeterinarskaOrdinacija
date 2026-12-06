@@ -4,6 +4,9 @@
  */
 package rs.fon.veterinarska.client;
 
+import rs.fon.veterinarska.client.controller.UIController;
+import rs.fon.veterinarska.client.forms.ClientForm;
+
 /**
  *
  * @author nenad
@@ -15,6 +18,7 @@ public class VeterinarskaOrdinacijaKlijent {
      */
     public static void main(String[] args) {
         // TODO code application logic here
+        UIController.getInstance().start();
     }
     
 }

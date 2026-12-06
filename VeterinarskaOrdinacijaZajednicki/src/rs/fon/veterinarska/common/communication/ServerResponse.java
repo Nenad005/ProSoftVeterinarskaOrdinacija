@@ -13,6 +13,7 @@ public class ServerResponse implements Serializable {
     private ResponseStatus status;
 
     public ServerResponse() {
+        
     }
 
     public ServerResponse(

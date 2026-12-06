@@ -4,6 +4,7 @@
  */
 package rs.fon.veterinarska.client.forms;
 
+
 /**
  *
  * @author nenad
@@ -19,6 +20,11 @@ public class ClientForm extends javax.swing.JFrame {
         initComponents();
     }
 
+    private void showCard(String name) {
+        java.awt.CardLayout layout = (java.awt.CardLayout) getContentPane().getLayout();
+        layout.show(getContentPane(), name);
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -28,21 +34,137 @@ public class ClientForm extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jMenuItem1 = new javax.swing.JMenuItem();
+        jMenu5 = new javax.swing.JMenu();
+        jMenuItem7 = new javax.swing.JMenuItem();
+        izvestaji = new rs.fon.veterinarska.client.forms.izvestaj.IzvestajOPregleduPanel();
+        veterinari = new rs.fon.veterinarska.client.forms.veterinar.VeterinarPanel();
+        zivotinje = new rs.fon.veterinarska.client.forms.zivotinja.ZivotinjaPanel();
+        usluge = new rs.fon.veterinarska.client.forms.usluga.VeterinarskaUslugaPanel();
+        vrste = new rs.fon.veterinarska.client.forms.vrstazivotinje.VrstaZivotinjePanel();
+        kvalifikacije = new rs.fon.veterinarska.client.forms.kvalifikacija.StrucnaKvalifikacijaPanel();
+        about = new rs.fon.veterinarska.client.forms.ostalo.OProgramuPanel();
+        podesavanja = new rs.fon.veterinarska.client.forms.ostalo.PodesavanjaPanel();
+        mbMainMenu = new javax.swing.JMenuBar();
+        menuIzvestaji = new javax.swing.JMenu();
+        miIzvestaji = new javax.swing.JMenuItem();
+        menuVeterinari = new javax.swing.JMenu();
+        miVeterinari = new javax.swing.JMenuItem();
+        menuZivotinje = new javax.swing.JMenu();
+        miZivotinje = new javax.swing.JMenuItem();
+        jMenu4 = new javax.swing.JMenu();
+        miUsluge = new javax.swing.JMenuItem();
+        miVrste = new javax.swing.JMenuItem();
+        miKvalifikacije = new javax.swing.JMenuItem();
+        jMenu6 = new javax.swing.JMenu();
+        miAbout = new javax.swing.JMenuItem();
+        miPodesavanja = new javax.swing.JMenuItem();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        jMenuItem1.setText("jMenuItem1");
+
+        jMenu5.setText("jMenu5");
+
+        jMenuItem7.setText("jMenuItem7");
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        getContentPane().setLayout(new java.awt.CardLayout());
+        getContentPane().add(izvestaji, "izvestaji");
+        getContentPane().add(veterinari, "veterinari");
+        getContentPane().add(zivotinje, "zivotinje");
+        getContentPane().add(usluge, "usluge");
+        getContentPane().add(vrste, "vrste");
+        getContentPane().add(kvalifikacije, "kvalifikacije");
+        getContentPane().add(about, "about");
+        getContentPane().add(podesavanja, "podesavanja");
+
+        menuIzvestaji.setText("Izvestaji");
+
+        miIzvestaji.setText("Prikaži");
+        miIzvestaji.addActionListener(this::miIzvestajiActionPerformed);
+        menuIzvestaji.add(miIzvestaji);
+
+        mbMainMenu.add(menuIzvestaji);
+
+        menuVeterinari.setText("Veterinari");
+
+        miVeterinari.setText("Prikaži");
+        miVeterinari.addActionListener(this::miVeterinariActionPerformed);
+        menuVeterinari.add(miVeterinari);
+
+        mbMainMenu.add(menuVeterinari);
+
+        menuZivotinje.setText("Zivotinje");
+
+        miZivotinje.setText("Prikaži");
+        miZivotinje.addActionListener(this::miZivotinjeActionPerformed);
+        menuZivotinje.add(miZivotinje);
+
+        mbMainMenu.add(menuZivotinje);
+
+        jMenu4.setText("Sifrarnici");
+
+        miUsluge.setText("Veterinarske usluge");
+        miUsluge.addActionListener(this::miUslugeActionPerformed);
+        jMenu4.add(miUsluge);
+
+        miVrste.setText("Vrste zivotinja");
+        miVrste.addActionListener(this::miVrsteActionPerformed);
+        jMenu4.add(miVrste);
+
+        miKvalifikacije.setText("Kvalifikacije");
+        miKvalifikacije.addActionListener(this::miKvalifikacijeActionPerformed);
+        jMenu4.add(miKvalifikacije);
+
+        mbMainMenu.add(jMenu4);
+
+        jMenu6.setText("VeterinarskaOrdinacija");
+
+        miAbout.setText("O Programu");
+        miAbout.addActionListener(this::miAboutActionPerformed);
+        jMenu6.add(miAbout);
+
+        miPodesavanja.setText("Podesavanja");
+        miPodesavanja.addActionListener(this::miPodesavanjaActionPerformed);
+        jMenu6.add(miPodesavanja);
+
+        mbMainMenu.add(jMenu6);
+
+        setJMenuBar(mbMainMenu);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void miUslugeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miUslugeActionPerformed
+        showCard("usluge");
+    }//GEN-LAST:event_miUslugeActionPerformed
+
+    private void miVrsteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miVrsteActionPerformed
+        showCard("vrste");
+    }//GEN-LAST:event_miVrsteActionPerformed
+
+    private void miIzvestajiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miIzvestajiActionPerformed
+        showCard("izvestaji");
+    }//GEN-LAST:event_miIzvestajiActionPerformed
+
+    private void miVeterinariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miVeterinariActionPerformed
+        showCard("veterinari");
+    }//GEN-LAST:event_miVeterinariActionPerformed
+
+    private void miZivotinjeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miZivotinjeActionPerformed
+        showCard("zivotinje");
+    }//GEN-LAST:event_miZivotinjeActionPerformed
+
+    private void miKvalifikacijeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miKvalifikacijeActionPerformed
+        showCard("kvalifikacije");
+    }//GEN-LAST:event_miKvalifikacijeActionPerformed
+
+    private void miAboutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miAboutActionPerformed
+        showCard("about");
+    }//GEN-LAST:event_miAboutActionPerformed
+
+    private void miPodesavanjaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miPodesavanjaActionPerformed
+        showCard("podesavanja");
+    }//GEN-LAST:event_miPodesavanjaActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +192,30 @@ public class ClientForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private rs.fon.veterinarska.client.forms.ostalo.OProgramuPanel about;
+    private rs.fon.veterinarska.client.forms.izvestaj.IzvestajOPregleduPanel izvestaji;
+    private javax.swing.JMenu jMenu4;
+    private javax.swing.JMenu jMenu5;
+    private javax.swing.JMenu jMenu6;
+    private javax.swing.JMenuItem jMenuItem1;
+    private javax.swing.JMenuItem jMenuItem7;
+    private rs.fon.veterinarska.client.forms.kvalifikacija.StrucnaKvalifikacijaPanel kvalifikacije;
+    private javax.swing.JMenuBar mbMainMenu;
+    private javax.swing.JMenu menuIzvestaji;
+    private javax.swing.JMenu menuVeterinari;
+    private javax.swing.JMenu menuZivotinje;
+    private javax.swing.JMenuItem miAbout;
+    private javax.swing.JMenuItem miIzvestaji;
+    private javax.swing.JMenuItem miKvalifikacije;
+    private javax.swing.JMenuItem miPodesavanja;
+    private javax.swing.JMenuItem miUsluge;
+    private javax.swing.JMenuItem miVeterinari;
+    private javax.swing.JMenuItem miVrste;
+    private javax.swing.JMenuItem miZivotinje;
+    private rs.fon.veterinarska.client.forms.ostalo.PodesavanjaPanel podesavanja;
+    private rs.fon.veterinarska.client.forms.usluga.VeterinarskaUslugaPanel usluge;
+    private rs.fon.veterinarska.client.forms.veterinar.VeterinarPanel veterinari;
+    private rs.fon.veterinarska.client.forms.vrstazivotinje.VrstaZivotinjePanel vrste;
+    private rs.fon.veterinarska.client.forms.zivotinja.ZivotinjaPanel zivotinje;
     // End of variables declaration//GEN-END:variables
 }

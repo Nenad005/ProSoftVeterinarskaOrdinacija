@@ -7,3 +7,6 @@
 /VeterinarskaOrdinacijaServer/dist/
 /VeterinarskaOrdinacijaKlijent/dist/
 /VeterinarskaOrdinacijaKlijent/build/
+.DS_Store
+VeterinarskaOrdinacijaServer/db.properties
+.idea/workspace.xml

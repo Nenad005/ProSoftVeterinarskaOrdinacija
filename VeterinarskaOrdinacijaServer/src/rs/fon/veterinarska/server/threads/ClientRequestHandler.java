@@ -52,15 +52,16 @@ public class ClientRequestHandler extends Thread {
     }
 
     private ServerResponse handleRequest(ClientRequest request) {
-//        ServerResponse response = ServerController.odgovoriKlijentu(request);
-        // Ovde cemo kasnije pozvati ServerController.
-        return new ServerResponse(
+        try {
+            return ServerController.odgovoriKlijentu(request);
+        } catch (Exception ex) {
+            // Log the full exception on the server.
+            return new ServerResponse(
                 null,
-                "Operacija jos nije implementirana.",
+                "Obrada zahteva nije uspela.",
                 ResponseStatus.ERROR
-        );
-
-//        return response;
+            );
+        }
     }
 
     public void closeConnection() {
