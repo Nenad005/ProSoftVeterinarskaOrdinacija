@@ -93,4 +93,8 @@ public class VeterinarskaUsluga implements IAbstractDomainObject {
         return value == null ? "NULL"
                 : "'" + value.replace("\\", "\\\\").replace("'", "''") + "'";
     }
+
+    public String getNaziv() {
+        return naziv;
+    }
 }
