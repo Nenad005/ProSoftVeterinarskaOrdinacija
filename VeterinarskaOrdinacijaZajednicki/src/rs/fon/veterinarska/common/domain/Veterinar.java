@@ -10,6 +10,7 @@ import java.sql.SQLException;
  * @author nenad
  */
 public class Veterinar implements IAbstractDomainObject {
+    private static final long serialVersionUID = 3477103564345098626L;
     private Integer idVeterinar;
     private String ime;
     private String prezime;
@@ -42,6 +43,26 @@ public class Veterinar implements IAbstractDomainObject {
 
     public Integer getIdVeterinar() {
         return idVeterinar;
+    }
+
+    public String getIme() {
+        return ime;
+    }
+
+    public String getPrezime() {
+        return prezime;
+    }
+
+    public String getBrojLicence() {
+        return brojLicence;
+    }
+
+    public String getTelefon() {
+        return telefon;
+    }
+
+    public String getEmail() {
+        return email;
     }
 
     public ArrayList<KvalifikacijaVeterinara> getKvalifikacije() {

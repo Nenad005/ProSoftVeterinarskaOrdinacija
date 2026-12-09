@@ -14,6 +14,7 @@ import java.util.ArrayList;
  * @author nenad
  */
 public class StavkaIzvestaja implements IAbstractDomainObject {
+    private static final long serialVersionUID = -7649930427144142857L;
     private IzvestajOPregledu izvestaj;
     private Integer rb;
     private String napomena;
@@ -39,6 +40,10 @@ public class StavkaIzvestaja implements IAbstractDomainObject {
 
     public VeterinarskaUsluga getUsluga() {
         return usluga;
+    }
+
+    public String getNapomena() {
+        return napomena;
     }
 
     public IzvestajOPregledu getIzvestaj() {

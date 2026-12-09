@@ -11,6 +11,7 @@ import java.util.ArrayList;
  * @author nenad
  */
 public class KvalifikacijaVeterinara implements IAbstractDomainObject {
+    private static final long serialVersionUID = -5302546768530544372L;
     private Veterinar veterinar;
     private StrucnaKvalifikacija kvalifikacija;
     private LocalDate datumSticanja;
@@ -31,6 +32,10 @@ public class KvalifikacijaVeterinara implements IAbstractDomainObject {
 
     public StrucnaKvalifikacija getKvalifikacija() {
         return kvalifikacija;
+    }
+
+    public LocalDate getDatumSticanja() {
+        return datumSticanja;
     }
 
     public Veterinar getVeterinar() {

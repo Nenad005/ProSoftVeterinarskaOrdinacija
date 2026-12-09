@@ -9,6 +9,8 @@ import java.util.ArrayList;
  * @author nenad
  */
 public class Zivotinja implements IAbstractDomainObject {
+    private static final long serialVersionUID = -1169771829331290579L;
+
     private Integer idZivotinja;
     private String ime;
     private Integer godRodjenja;
@@ -40,8 +42,40 @@ public class Zivotinja implements IAbstractDomainObject {
         return idZivotinja;
     }
 
+    public void setIdZivotinja(Integer idZivotinja) {
+        this.idZivotinja = idZivotinja;
+    }
+
+    public String getIme() {
+        return ime;
+    }
+
+    public void setIme(String ime) {
+        this.ime = ime;
+    }
+
+    public Integer getGodRodjenja() {
+        return godRodjenja;
+    }
+
+    public Pol getPol() {
+        return pol;
+    }
+
+    public String getBrojMikrocipa() {
+        return brojMikrocipa;
+    }
+
+    public String getRasa() {
+        return rasa;
+    }
+
     public VrstaZivotinje getVrsta() {
         return vrsta;
+    }
+
+    public void setVrsta(VrstaZivotinje vrsta) {
+        this.vrsta = vrsta;
     }
 
     @Override
