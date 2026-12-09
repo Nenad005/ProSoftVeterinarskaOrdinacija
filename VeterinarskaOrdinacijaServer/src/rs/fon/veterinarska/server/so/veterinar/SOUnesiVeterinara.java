@@ -9,15 +9,13 @@ import rs.fon.veterinarska.server.db.DBConnectionFactory;
 import rs.fon.veterinarska.server.so.AbstractUnesi;
 
 public class SOUnesiVeterinara extends AbstractUnesi<Veterinar> {
-    private final String lozinka;
-
-    public SOUnesiVeterinara(DBConnectionFactory dbFactory, String lozinka) {
+    public SOUnesiVeterinara(DBConnectionFactory dbFactory) {
         super(dbFactory, Veterinar.class);
-        this.lozinka = lozinka;
     }
 
     @Override
     protected Veterinar unesi(Veterinar veterinar) throws SQLException {
+        String lozinka = veterinar.getLozinkaHash();
         if (lozinka == null || lozinka.isBlank()
                 || lozinka.getBytes(StandardCharsets.UTF_8).length > 72
                 || lozinka.indexOf('\0') >= 0) {

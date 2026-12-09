@@ -6,6 +6,7 @@ package rs.fon.veterinarska.server.threads;
 import java.io.*;
 import java.net.Socket;
 import rs.fon.veterinarska.common.communication.*;
+import rs.fon.veterinarska.common.session.Sesija;
 import rs.fon.veterinarska.server.controller.ServerController;
 /**
  *
@@ -14,6 +15,7 @@ import rs.fon.veterinarska.server.controller.ServerController;
 public class ClientRequestHandler extends Thread {
 
     private final Socket socket;
+    private final Sesija sesija = new Sesija();
 
     public ClientRequestHandler(Socket socket) {
         this.socket = socket;
@@ -47,13 +49,14 @@ public class ClientRequestHandler extends Thread {
                 ex.printStackTrace();
             }
         } finally {
+            sesija.setVeterinar(null);
             closeConnection();
         }
     }
 
     private ServerResponse handleRequest(ClientRequest request) {
         try {
-            return ServerController.odgovoriKlijentu(request);
+            return ServerController.odgovoriKlijentu(request, sesija);
         } catch (Exception ex) {
             // Log the full exception on the server.
             return new ServerResponse(

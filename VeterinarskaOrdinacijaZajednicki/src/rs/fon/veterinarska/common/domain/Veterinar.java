@@ -1,8 +1,8 @@
 package rs.fon.veterinarska.common.domain;
 
-import java.util.ArrayList;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 /**
  * Veterinar i njegove strucne kvalifikacije.
@@ -17,8 +17,7 @@ public class Veterinar implements IAbstractDomainObject {
     private String brojLicence;
     private String telefon;
     private String email;
-    // Hash ne sme biti deo objekta koji server salje klijentu.
-    private transient String lozinkaHash;
+    private String lozinkaHash;
     private ArrayList<KvalifikacijaVeterinara> kvalifikacije;
 
     public Veterinar() {
@@ -63,6 +62,10 @@ public class Veterinar implements IAbstractDomainObject {
 
     public String getEmail() {
         return email;
+    }
+
+    public String getLozinkaHash() {
+        return lozinkaHash;
     }
 
     public ArrayList<KvalifikacijaVeterinara> getKvalifikacije() {
@@ -124,7 +127,8 @@ public class Veterinar implements IAbstractDomainObject {
         brojLicence = rs.getString("brojLicence");
         telefon = rs.getString("telefon");
         email = rs.getString("email");
-        lozinkaHash = rs.getString("lozinkaHash");
+        // Sačuvani hash čita samo operacija prijave.
+        lozinkaHash = null;
         // Kolekcija se ucitava zasebno kroz rowSelectRelated().
         kvalifikacije = null;
     }
@@ -145,8 +149,7 @@ public class Veterinar implements IAbstractDomainObject {
         String values = "ime = " + sqlString(ime) + ", prezime = " + sqlString(prezime)
                 + ", brojLicence = " + sqlString(brojLicence)
                 + ", telefon = " + sqlString(telefon) + ", email = " + sqlString(email);
-        // Transient hash nedostaje u objektu primljenom od klijenta;
-        // izmena ostalih podataka ne sme da ga obrise.
+        // Izmena ostalih podataka ne sme da obriše postojeći hash.
         if (lozinkaHash != null) {
             values += ", lozinkaHash = " + sqlString(lozinkaHash);
         }
