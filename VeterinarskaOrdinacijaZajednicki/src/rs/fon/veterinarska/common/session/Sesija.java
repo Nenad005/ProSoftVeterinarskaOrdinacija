@@ -2,24 +2,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package rs.fon.veterinarska.client.session;
+package rs.fon.veterinarska.common.session;
+
 import rs.fon.veterinarska.common.domain.Veterinar;
 
 /**
  *
  * @author nenad
  */
-public class Session {
-    //temporary implementation
+public class Sesija {
     private Veterinar veterinar;
-
-    public Session(Veterinar veterinar) {
-        this.veterinar = veterinar;
-    }
-    
-    public Session() {
-        
-    }
 
     public Veterinar getVeterinar() {
         return veterinar;
@@ -29,7 +21,7 @@ public class Session {
         this.veterinar = veterinar;
     } 
     
-    public boolean isAuthentificated() {
+    public boolean isPrijavljen() {
         return veterinar != null;
     }
 }

@@ -4,7 +4,16 @@
  */
 package rs.fon.veterinarska.client.forms.zivotinja;
 
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 import rs.fon.veterinarska.client.controller.UIController;
+import rs.fon.veterinarska.client.forms.components.DetaljiFormMode;
+import rs.fon.veterinarska.common.communication.ResponseStatus;
+import rs.fon.veterinarska.common.communication.ServerResponse;
+import rs.fon.veterinarska.common.constants.Operations;
+import rs.fon.veterinarska.common.domain.VrstaZivotinje;
+import rs.fon.veterinarska.common.domain.Zivotinja;
 
 /**
  *
@@ -16,10 +25,78 @@ public class ZivotinjaPanel extends javax.swing.JPanel {
     /**
      * Creates new form ZivotinjaPanel
      */
-    private final UIController controller = UIController.getInstance();
+    private List<Zivotinja> rezultati = List.of();
+    private final Zivotinja kriterijum = new Zivotinja(null, null, null, null, null, null, null);
     
     public ZivotinjaPanel() {
         initComponents();
+        tabela.setDefaultEditor(Object.class, null);
+        tabela.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        tabela.getSelectionModel().addListSelectionListener(e ->
+            btnDetalji.setEnabled(tabela.getSelectedRow() >= 0));
+        btnDetalji.setEnabled(false);
+        btnPodesi.addActionListener(e -> otvoriPretragu());
+        btnPretrazi.addActionListener(e -> JOptionPane.showMessageDialog(
+            this, "Pretraga životinja još nije povezana sa serverom."
+        ));
+        btnNova.addActionListener(e -> prikazi(new ZivotinjaDetaljiForm(
+            DetaljiFormMode.KREIRANJE, new Zivotinja()
+        )));
+        btnDetalji.addActionListener(e -> otvoriIzabranuZivotinju());
+    }
+
+    public Zivotinja getKriterijum() {
+        return kriterijum;
+    }
+
+    public void setRezultati(List<Zivotinja> zivotinje) {
+        rezultati = List.copyOf(zivotinje);
+        tabela.clearSelection();
+        DefaultTableModel model = (DefaultTableModel) tabela.getModel();
+        model.setRowCount(0);
+        for (Zivotinja zivotinja : rezultati) {
+            model.addRow(new Object[] {
+                zivotinja.getIdZivotinja(), zivotinja.getIme(), zivotinja.getGodRodjenja(),
+                zivotinja.getPol(), zivotinja.getBrojMikrocipa(), zivotinja.getRasa(),
+                zivotinja.getVrsta() == null ? null : zivotinja.getVrsta().getIdVrsta()
+            });
+        }
+    }
+
+    private void otvoriPretragu() {
+        prikazi(new ZivotinjaDetaljiForm(DetaljiFormMode.PRETRAGA, kriterijum));
+    }
+
+    private void otvoriIzabranuZivotinju() {
+        int red = tabela.getSelectedRow();
+        if (red >= 0) {
+            Zivotinja izabrana = rezultati.get(tabela.convertRowIndexToModel(red));
+            prikazi(new ZivotinjaDetaljiForm(DetaljiFormMode.ZAPIS, izabrana));
+        }
+    }
+
+    private void prikazi(ZivotinjaDetaljiForm forma) {
+        UIController controller = UIController.getInstance();
+        if (controller.getSesija().isPrijavljen()) {
+            ServerResponse odgovor = controller.obradi(Operations.VRATI_LISTU_SVIH_VRSTA_ZIVOTINJA, null);
+            if (odgovor.getStatus() == ResponseStatus.SUCCESS && odgovor.getResponse() instanceof List<?> lista) {
+                List<VrstaZivotinje> vrste = lista.stream()
+                        .filter(VrstaZivotinje.class::isInstance)
+                        .map(VrstaZivotinje.class::cast)
+                        .toList();
+                if (vrste.size() == lista.size()) {
+                    forma.setVrste(vrste);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Lista vrsta životinja nije ispravna.");
+                }
+            } else {
+                String poruka = odgovor.getStatus() == ResponseStatus.SUCCESS
+                        ? "Server nije vratio listu vrsta životinja." : odgovor.getMessage();
+                JOptionPane.showMessageDialog(this, "Učitavanje vrsta nije uspelo: " + poruka);
+            }
+        }
+        forma.setLocationRelativeTo(this);
+        forma.setVisible(true);
     }
 
     /**
@@ -32,30 +109,70 @@ public class ZivotinjaPanel extends javax.swing.JPanel {
     private void initComponents() {
 
         jLabel1 = new javax.swing.JLabel();
+        pnlPretraga = new javax.swing.JPanel();
+        lblNaslov = new javax.swing.JLabel();
+        btnPodesi = new javax.swing.JButton();
+        btnPretrazi = new javax.swing.JButton();
+        lblKriterijum = new javax.swing.JLabel();
+        scrollTabela = new javax.swing.JScrollPane();
+        tabela = new javax.swing.JTable();
+        pnlDugmad = new javax.swing.JPanel();
+        btnNova = new javax.swing.JButton();
+        btnDetalji = new javax.swing.JButton();
+
+        jLabel1.setText("jLabel1");
 
         setPreferredSize(new java.awt.Dimension(650, 400));
+        setLayout(new java.awt.BorderLayout());
 
-        jLabel1.setText("Ovde ce se rsaditi sa zivotinjama");
+        pnlPretraga.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEADING));
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(205, 205, 205)
-                .addComponent(jLabel1)
-                .addContainerGap(250, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(184, 184, 184)
-                .addComponent(jLabel1)
-                .addContainerGap(199, Short.MAX_VALUE))
-        );
+        lblNaslov.setText("Životinje");
+        pnlPretraga.add(lblNaslov);
+
+        btnPodesi.setText("Podesi");
+        pnlPretraga.add(btnPodesi);
+
+        btnPretrazi.setText("Pretraži");
+        pnlPretraga.add(btnPretrazi);
+        pnlPretraga.add(lblKriterijum);
+
+        add(pnlPretraga, java.awt.BorderLayout.NORTH);
+
+        tabela.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Ime", "Godina rođenja", "Pol", "Broj mikročipa", "Rasa", "ID vrste"
+            }
+        ));
+        scrollTabela.setViewportView(tabela);
+
+        add(scrollTabela, java.awt.BorderLayout.CENTER);
+
+        pnlDugmad.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.TRAILING));
+
+        btnNova.setText("Nova");
+        pnlDugmad.add(btnNova);
+
+        btnDetalji.setText("Detalji");
+        pnlDugmad.add(btnDetalji);
+
+        add(pnlDugmad, java.awt.BorderLayout.SOUTH);
     }// </editor-fold>//GEN-END:initComponents
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnDetalji;
+    private javax.swing.JButton btnNova;
+    private javax.swing.JButton btnPodesi;
+    private javax.swing.JButton btnPretrazi;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel lblKriterijum;
+    private javax.swing.JLabel lblNaslov;
+    private javax.swing.JPanel pnlDugmad;
+    private javax.swing.JPanel pnlPretraga;
+    private javax.swing.JScrollPane scrollTabela;
+    private javax.swing.JTable tabela;
     // End of variables declaration//GEN-END:variables
 }

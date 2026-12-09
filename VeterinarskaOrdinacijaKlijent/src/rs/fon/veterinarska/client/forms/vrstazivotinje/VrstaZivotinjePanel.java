@@ -4,7 +4,11 @@
  */
 package rs.fon.veterinarska.client.forms.vrstazivotinje;
 
+import javax.swing.WindowConstants;
+import javax.swing.plaf.basic.BasicInternalFrameTitlePane;
 import rs.fon.veterinarska.client.controller.UIController;
+import rs.fon.veterinarska.client.forms.components.DetaljiFormMode;
+import rs.fon.veterinarska.common.domain.VrstaZivotinje;
 
 /**
  *
@@ -18,6 +22,8 @@ public class VrstaZivotinjePanel extends javax.swing.JPanel {
      */
     
     private final UIController controller = UIController.getInstance();
+    private VrstaZivotinje vrstaKriterijum = new VrstaZivotinje();
+    private VrstaZivotinjeDetaljiForm vrstaKriterijumForm;
     
     public VrstaZivotinjePanel() {
         initComponents();
@@ -51,6 +57,7 @@ public class VrstaZivotinjePanel extends javax.swing.JPanel {
         btnCreate.setText("Nova");
 
         btnSeatch.setText("Podesi");
+        btnSeatch.addActionListener(this::btnSeatchActionPerformed);
 
         tblSearchResults.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -70,6 +77,7 @@ public class VrstaZivotinjePanel extends javax.swing.JPanel {
         btnDelete.setText("Obrisi");
 
         btnSeatch1.setText("Pretrazi");
+        btnSeatch1.addActionListener(this::btnSeatch1ActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -120,6 +128,20 @@ public class VrstaZivotinjePanel extends javax.swing.JPanel {
                 .addGap(15, 15, 15))
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnSeatchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSeatchActionPerformed
+        // TODO add your handling code here:
+        if (vrstaKriterijumForm == null) {
+            vrstaKriterijumForm = new VrstaZivotinjeDetaljiForm(DetaljiFormMode.PRETRAGA, vrstaKriterijum);
+            vrstaKriterijumForm.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        }
+        vrstaKriterijumForm.setVisible(true);
+    }//GEN-LAST:event_btnSeatchActionPerformed
+
+    private void btnSeatch1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSeatch1ActionPerformed
+        // TODO add your handling code here:
+        System.out.println("Pretraga po :" + vrstaKriterijum.toString());
+    }//GEN-LAST:event_btnSeatch1ActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCreate;
