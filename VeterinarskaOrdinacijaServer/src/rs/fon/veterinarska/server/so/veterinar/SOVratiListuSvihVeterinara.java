@@ -1,6 +1,6 @@
 package rs.fon.veterinarska.server.so.veterinar;
 
-import rs.fon.veterinarska.server.so.AbstractSO;
+import java.sql.SQLException;
 import rs.fon.veterinarska.common.domain.IAbstractDomainObject;
 import rs.fon.veterinarska.server.db.DBConnectionFactory;
 
@@ -8,19 +8,19 @@ import rs.fon.veterinarska.server.db.DBConnectionFactory;
  *
  * @author nenad
  */
-public class SOVratiListuSvihVeterinara extends AbstractSO {
+public class SOVratiListuSvihVeterinara extends SOVratiListuVeterinara {
 
     public SOVratiListuSvihVeterinara(DBConnectionFactory dbFactory) {
         super(dbFactory);
     }
 
     @Override
-    protected void validate(IAbstractDomainObject object) throws Exception {
-        throw new UnsupportedOperationException("Not supported yet.");
+    protected void validate(IAbstractDomainObject object) {
+        super.validate(null);
     }
 
     @Override
-    protected void executeOperation(IAbstractDomainObject object) throws Exception {
-        throw new UnsupportedOperationException("Not supported yet.");
+    protected void executeOperation(IAbstractDomainObject object) throws SQLException {
+        super.executeOperation(null);
     }
 }

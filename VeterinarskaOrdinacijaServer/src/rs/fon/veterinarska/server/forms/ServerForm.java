@@ -8,16 +8,13 @@ import java.awt.Color;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.IOException;
+import java.sql.SQLException;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.Timer;
-import rs.fon.veterinarska.common.communication.ClientRequest;
-import rs.fon.veterinarska.common.communication.ServerResponse;
-import rs.fon.veterinarska.common.constants.Operations;
-import rs.fon.veterinarska.common.domain.VrstaZivotinje;
-import rs.fon.veterinarska.server.controller.ServerController;
+import rs.fon.veterinarska.server.configuration.DBConfiguration;
+import rs.fon.veterinarska.server.db.DatabaseSeeder;
 import rs.fon.veterinarska.server.threads.StartServer;
-import java.util.List;
 
 /**
  *
@@ -235,25 +232,23 @@ public class ServerForm extends javax.swing.JFrame {
     }//GEN-LAST:event_mbiConfigureActionPerformed
 
     private void btnTestActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTestActionPerformed
-        // TODO add your handling code here:
-        
-        ClientRequest req = new ClientRequest(Operations.VRATI_LISTU_SVIH_VRSTA_ZIVOTINJA, null);
-        ServerResponse res = new ServerResponse();
-        
-        System.out.println("napravio request");
-        try {
-            res = ServerController.odgovoriKlijentu(req);    
-        } catch(Exception ex) {
-            ex.printStackTrace();
+        if (serverThread != null && serverThread.isAlive()) {
+            JOptionPane.showMessageDialog(this, "Zaustavite server pre učitavanja probnih podataka.");
             return;
         }
-        
-        List<VrstaZivotinje> lista = (List<VrstaZivotinje>)res.getResponse();
-        for (VrstaZivotinje vrsta : lista) {
-            System.out.println(vrsta);
+        try {
+            DBConfiguration config = DBConfiguration.getInstance();
+            int potvrda = JOptionPane.showConfirmDialog(this,
+                    "Obrisati sve podatke iz baze " + config.getName() + " na "
+                            + config.getHost() + ":" + config.getPort() + " i učitati probne podatke?",
+                    "Učitavanje probnih podataka", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+            if (potvrda == JOptionPane.YES_OPTION) {
+                DatabaseSeeder.resetAndSeed(config);
+                JOptionPane.showMessageDialog(this, "Probni podaci su učitani.");
+            }
+        } catch (IOException | SQLException | IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Učitavanje nije uspelo", JOptionPane.ERROR_MESSAGE);
         }
-        System.out.println("Lista ima" + lista.size());
-        System.out.println("kraj dugmeta");
     }//GEN-LAST:event_btnTestActionPerformed
 
     /**

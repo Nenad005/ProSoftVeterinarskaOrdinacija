@@ -46,6 +46,14 @@ public class StavkaIzvestaja implements IAbstractDomainObject {
         return napomena;
     }
 
+    public Integer getRb() {
+        return rb;
+    }
+
+    public BigDecimal getCena() {
+        return cena;
+    }
+
     public IzvestajOPregledu getIzvestaj() {
         return izvestaj;
     }

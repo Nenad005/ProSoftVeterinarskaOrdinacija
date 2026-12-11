@@ -15,13 +15,7 @@ public class SOUnesiVeterinara extends AbstractUnesi<Veterinar> {
 
     @Override
     protected Veterinar unesi(Veterinar veterinar) throws SQLException {
-        String lozinka = veterinar.getLozinkaHash();
-        if (lozinka == null || lozinka.isBlank()
-                || lozinka.getBytes(StandardCharsets.UTF_8).length > 72
-                || lozinka.indexOf('\0') >= 0) {
-            throw new IllegalArgumentException("Unesite lozinku do 72 bajta, bez nultog znaka.");
-        }
-        String hash = BCrypt.hashpw(lozinka, BCrypt.gensalt(12));
+        String hash = hashirajLozinku(veterinar.getLozinkaHash());
         Veterinar novi = new Veterinar(null, veterinar.getIme(), veterinar.getPrezime(),
             veterinar.getBrojLicence(), veterinar.getTelefon(), veterinar.getEmail(), hash);
         int id = db.rowInsertAndGetId(novi);
@@ -37,5 +31,14 @@ public class SOUnesiVeterinara extends AbstractUnesi<Veterinar> {
             }
         }
         return kljuc;
+    }
+
+    static String hashirajLozinku(String lozinka) {
+        if (lozinka == null || lozinka.isBlank()
+                || lozinka.getBytes(StandardCharsets.UTF_8).length > 72
+                || lozinka.indexOf('\0') >= 0) {
+            throw new IllegalArgumentException("Unesite lozinku do 72 bajta, bez nultog znaka.");
+        }
+        return BCrypt.hashpw(lozinka, BCrypt.gensalt(12));
     }
 }

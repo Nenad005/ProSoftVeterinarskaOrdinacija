@@ -12,6 +12,7 @@ import java.sql.SQLException;
  * @author nenad
  */
 public class IzvestajOPregledu implements IAbstractDomainObject {
+    private static final long serialVersionUID = -8490694808447996728L;
     private Integer idIzvestaj;
     private LocalDateTime datumPregleda;
     private String razlogDolaska;
@@ -186,13 +187,43 @@ public class IzvestajOPregledu implements IAbstractDomainObject {
             return getIdentificationCriteria();
         }
         ArrayList<String> criteria = new ArrayList<>();
-        if (veterinar != null && veterinar.getIdVeterinar() != null) {
-            criteria.add("idVeterinar = " + veterinar.getIdVeterinar());
+        if (datumPregleda != null) {
+            criteria.add("DATE(datumPregleda) = " + sqlString(datumPregleda.toLocalDate().toString()));
         }
-        if (zivotinja != null && zivotinja.getIdZivotinja() != null) {
-            criteria.add("idZivotinja = " + zivotinja.getIdZivotinja());
+        dodajTekstualniKriterijum(criteria, "razlogDolaska", razlogDolaska);
+        dodajTekstualniKriterijum(criteria, "anamneza", anamneza);
+        dodajTekstualniKriterijum(criteria, "dijagnoza", dijagnoza);
+        dodajTekstualniKriterijum(criteria, "terapija", terapija);
+        dodajTekstualniKriterijum(criteria, "imePrezimeVlasnika", imePrezimeVlasnika);
+        dodajTekstualniKriterijum(criteria, "telefonVlasnika", telefonVlasnika);
+        dodajTekstualniKriterijum(criteria, "napomena", napomena);
+        if (ukupnaCena != null) {
+            criteria.add("ukupnaCena = " + ukupnaCena);
+        }
+        if (veterinar != null) {
+            dodajPovezaniKriterijum(criteria, "idVeterinar", "Veterinar", veterinar, Veterinar.class);
+        }
+        if (zivotinja != null) {
+            dodajPovezaniKriterijum(criteria, "idZivotinja", "Zivotinja", zivotinja, Zivotinja.class);
         }
         return String.join(" AND ", criteria);
+    }
+
+    private void dodajTekstualniKriterijum(ArrayList<String> criteria, String kolona, String vrednost) {
+        if (vrednost != null && !vrednost.isBlank()) {
+            criteria.add(kolona + " LIKE " + sqlString("%" + vrednost + "%"));
+        }
+    }
+
+    private void dodajPovezaniKriterijum(ArrayList<String> criteria, String id, String tabela,
+            IAbstractDomainObject kriterijum, Class<?> tip) {
+        if (kriterijum.getClass() != tip) {
+            throw new IllegalArgumentException("Neispravan kriterijum pretrage izveštaja.");
+        }
+        String uslov = kriterijum.getSelectCriteria();
+        if (!uslov.isBlank()) {
+            criteria.add(id + " IN (SELECT " + id + " FROM " + tabela + " WHERE " + uslov + ")");
+        }
     }
 
     private String sqlString(String value) {

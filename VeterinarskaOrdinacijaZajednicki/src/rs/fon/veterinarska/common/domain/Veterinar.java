@@ -176,6 +176,12 @@ public class Veterinar implements IAbstractDomainObject {
         if (email != null && !email.isBlank()) {
             criteria.add("email = " + sqlString(email));
         }
+        if (brojLicence != null && !brojLicence.isBlank()) {
+            criteria.add("brojLicence = " + sqlString(brojLicence));
+        }
+        if (telefon != null && !telefon.isBlank()) {
+            criteria.add("telefon LIKE " + sqlString("%" + telefon + "%"));
+        }
         return String.join(" AND ", criteria);
     }
 
