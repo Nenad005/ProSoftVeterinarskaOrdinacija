@@ -11,6 +11,7 @@ import java.util.ArrayList;
  * @author nenad
  */
 public class VeterinarskaUsluga implements IAbstractDomainObject {
+    private static final long serialVersionUID = 3681823312270319520L;
     private Integer idUsluga;
     private String naziv;
     private String opis;
@@ -96,5 +97,13 @@ public class VeterinarskaUsluga implements IAbstractDomainObject {
 
     public String getNaziv() {
         return naziv;
+    }
+
+    public String getOpis() {
+        return opis;
+    }
+
+    public BigDecimal getCena() {
+        return cena;
     }
 }

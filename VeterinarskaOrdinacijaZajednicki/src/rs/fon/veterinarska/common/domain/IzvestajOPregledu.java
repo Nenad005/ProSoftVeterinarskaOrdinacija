@@ -51,6 +51,22 @@ public class IzvestajOPregledu implements IAbstractDomainObject {
         return idIzvestaj;
     }
 
+    public LocalDateTime getDatumPregleda() {
+        return datumPregleda;
+    }
+
+    public String getRazlogDolaska() {
+        return razlogDolaska;
+    }
+
+    public String getImePrezimeVlasnika() {
+        return imePrezimeVlasnika;
+    }
+
+    public BigDecimal getUkupnaCena() {
+        return ukupnaCena;
+    }
+
     public Veterinar getVeterinar() {
         return veterinar;
     }

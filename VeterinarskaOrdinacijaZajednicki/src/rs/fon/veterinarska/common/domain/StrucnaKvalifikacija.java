@@ -9,6 +9,7 @@ import java.util.ArrayList;
  * @author nenad
  */
 public class StrucnaKvalifikacija implements IAbstractDomainObject {
+    private static final long serialVersionUID = 3067500797461375832L;
     private Integer idKvalifikacija;
     private String naziv;
     private String opis;
@@ -29,6 +30,14 @@ public class StrucnaKvalifikacija implements IAbstractDomainObject {
 
     public Integer getIdKvalifikacija() {
         return idKvalifikacija;
+    }
+
+    public String getNaziv() {
+        return naziv;
+    }
+
+    public String getOpis() {
+        return opis;
     }
 
     @Override

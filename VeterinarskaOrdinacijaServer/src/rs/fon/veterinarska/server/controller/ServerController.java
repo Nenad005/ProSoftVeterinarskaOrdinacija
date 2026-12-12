@@ -4,7 +4,6 @@
  */
 package rs.fon.veterinarska.server.controller;
 
-import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.security.auth.login.FailedLoginException;
@@ -15,7 +14,6 @@ import rs.fon.veterinarska.common.communication.ServerResponse;
 import rs.fon.veterinarska.common.constants.Operations;
 import rs.fon.veterinarska.common.domain.IAbstractDomainObject;
 import rs.fon.veterinarska.common.domain.Veterinar;
-import rs.fon.veterinarska.common.domain.VrstaZivotinje;
 import rs.fon.veterinarska.common.session.Sesija;
 import rs.fon.veterinarska.server.db.DBConnectionFactory;
 import rs.fon.veterinarska.server.so.AbstractUnesi;
@@ -52,8 +50,6 @@ public class ServerController {
     }
 
     public static ServerResponse odgovoriKlijentu(ClientRequest req, Sesija sesija) throws Exception {
-        ServerResponse res = new ServerResponse();
-        
         switch(req.getOperation()) {
             case Operations.LOGIN: {
                 sesija.setVeterinar(null);
@@ -87,28 +83,13 @@ public class ServerController {
                     return new ServerResponse(null, "Prijavite se pre unosa podataka.", ResponseStatus.ERROR);
                 }
                 return obradiUnos(req);
-            case Operations.VRATI_LISTU_SVIH_VRSTA_ZIVOTINJA:
-                System.out.println("dosao do slucaja");
-                SOVratiListuSvihVrstaZivotinja so = new SOVratiListuSvihVrstaZivotinja(new DBConnectionFactory());
-                System.out.println("Parametar je " + req.getParameter());
-                so.execute(null);
-                
-                System.out.println("napravio so");
-                List<VrstaZivotinje> rezultat = so.getResult();
-                System.out.println("dobio rezultat");
-                res.setResponse(rezultat);
-                res.setStatus(ResponseStatus.SUCCESS);
-                res.setMessage("Uspeno");
-                break;
             default:
                 return obradiEvidenciju(req, sesija);
         }
-        System.out.println("odgovorio klijentu");
-        return res;
     }
 
     private static ServerResponse obradiEvidenciju(ClientRequest req, Sesija sesija) {
-        if (!sesija.isPrijavljen()) {
+        if (!sesija.isPrijavljen() && req.getOperation() != Operations.VRATI_LISTU_SVIH_VRSTA_ZIVOTINJA) {
             return new ServerResponse(null, "Prijavite se pre rada sa podacima.", ResponseStatus.ERROR);
         }
         try {
@@ -171,6 +152,11 @@ public class ServerController {
                     var so = new SOVratiListuSvihVeterinarskihUsluga(factory);
                     so.execute(null);
                     yield new ServerResponse(so.getResult(), "Lista veterinarskih usluga je učitana.", ResponseStatus.SUCCESS);
+                }
+                case Operations.VRATI_LISTU_SVIH_VRSTA_ZIVOTINJA -> {
+                    var so = new SOVratiListuSvihVrstaZivotinja(factory);
+                    so.execute(null);
+                    yield new ServerResponse(so.getResult(), "Lista vrsta životinja je učitana.", ResponseStatus.SUCCESS);
                 }
                 case Operations.VRATI_LISTU_SVIH_STRUCNIH_KVALIFIKACIJA -> {
                     var so = new SOVratiListuSvihStrucnihKvalifikacija(factory);
