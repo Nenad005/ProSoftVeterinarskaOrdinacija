@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-package rs.fon.veterinarska.client.forms.components;
+package rs.fon.veterinarska.client.common.components;
 
 /**
  *
@@ -18,6 +18,7 @@ public class DetaljiSearchActions extends javax.swing.JPanel {
     }
     
     public void addApplyActionsListener(java.awt.event.ActionListener listener) {
+        btnApply.setEnabled(listener != null);
         btnApply.addActionListener(listener);
     }
     

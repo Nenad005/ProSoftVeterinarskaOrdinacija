@@ -87,11 +87,13 @@
     <Component class="javax.swing.JButton" name="btnDetails">
       <Properties>
         <Property name="text" type="java.lang.String" value="Detalji"/>
+        <Property name="enabled" type="boolean" value="false"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JButton" name="btnCreate">
       <Properties>
         <Property name="text" type="java.lang.String" value="Nova"/>
+        <Property name="enabled" type="boolean" value="false"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JButton" name="btnSeatch">
@@ -131,15 +133,14 @@
     <Component class="javax.swing.JButton" name="btnDelete">
       <Properties>
         <Property name="text" type="java.lang.String" value="Obrisi"/>
+        <Property name="enabled" type="boolean" value="false"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JButton" name="btnSeatch1">
       <Properties>
         <Property name="text" type="java.lang.String" value="Pretrazi"/>
+        <Property name="enabled" type="boolean" value="false"/>
       </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSeatch1ActionPerformed"/>
-      </Events>
     </Component>
   </SubComponents>
 </Form>

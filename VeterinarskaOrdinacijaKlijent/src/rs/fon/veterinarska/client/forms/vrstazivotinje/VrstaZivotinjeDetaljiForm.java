@@ -4,8 +4,8 @@
  */
 package rs.fon.veterinarska.client.forms.vrstazivotinje;
 
-import rs.fon.veterinarska.client.forms.components.DetaljiForm;
-import rs.fon.veterinarska.client.forms.components.DetaljiFormMode;
+import rs.fon.veterinarska.client.common.components.DetaljiForm;
+import rs.fon.veterinarska.client.common.components.DetaljiFormMode;
 import rs.fon.veterinarska.common.domain.VrstaZivotinje;
 
 /**
@@ -33,7 +33,7 @@ public class VrstaZivotinjeDetaljiForm extends DetaljiForm {
         tfName.setText(vrsta.getNaziv());
         tfNote.setText(vrsta.getNapomene());
         initTitle();
-        initDetalji(jPanel1, this::apply, this::save, this::change, this::delete, this::cancel);
+        initDetalji(jPanel1, this::apply, null, null, null, this::cancel);
     }
     
     private void initTitle() {

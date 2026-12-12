@@ -6,9 +6,10 @@ package rs.fon.veterinarska.client.forms.zivotinja;
 
 import java.util.List;
 import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
 import rs.fon.veterinarska.client.controller.UIController;
-import rs.fon.veterinarska.client.forms.components.DetaljiFormMode;
+import rs.fon.veterinarska.client.common.components.DetaljiFormMode;
+import rs.fon.veterinarska.client.common.components.UcitavanjeListe;
+import rs.fon.veterinarska.client.common.tablemodel.ZivotinjaTableModel;
 import rs.fon.veterinarska.common.communication.ResponseStatus;
 import rs.fon.veterinarska.common.communication.ServerResponse;
 import rs.fon.veterinarska.common.constants.Operations;
@@ -25,24 +26,20 @@ public class ZivotinjaPanel extends javax.swing.JPanel {
     /**
      * Creates new form ZivotinjaPanel
      */
-    private List<Zivotinja> rezultati = List.of();
+    private final ZivotinjaTableModel modelTabele = new ZivotinjaTableModel();
     private final Zivotinja kriterijum = new Zivotinja(null, null, null, null, null, null, null);
     
     public ZivotinjaPanel() {
         initComponents();
-        tabela.setDefaultEditor(Object.class, null);
-        tabela.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        tabela.getSelectionModel().addListSelectionListener(e ->
-            btnDetalji.setEnabled(tabela.getSelectedRow() >= 0));
-        btnDetalji.setEnabled(false);
-        btnPodesi.addActionListener(e -> otvoriPretragu());
-        btnPretrazi.addActionListener(e -> JOptionPane.showMessageDialog(
-            this, "Pretraga životinja još nije povezana sa serverom."
-        ));
-        btnNova.addActionListener(e -> prikazi(new ZivotinjaDetaljiForm(
+        UcitavanjeListe.ucitajPriPrikazu(this, modelTabele, Zivotinja.class, Operations.VRATI_LISTU_SVIH_ZIVOTINJA);
+        tblSearchResults.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        tblSearchResults.getSelectionModel().addListSelectionListener(e ->
+            btnDetails.setEnabled(tblSearchResults.getSelectedRow() >= 0));
+        btnDetails.setEnabled(false);
+        btnCreate.addActionListener(e -> prikazi(new ZivotinjaDetaljiForm(
             DetaljiFormMode.KREIRANJE, new Zivotinja()
         )));
-        btnDetalji.addActionListener(e -> otvoriIzabranuZivotinju());
+        btnDetails.addActionListener(e -> otvoriIzabranuZivotinju());
     }
 
     public Zivotinja getKriterijum() {
@@ -50,17 +47,8 @@ public class ZivotinjaPanel extends javax.swing.JPanel {
     }
 
     public void setRezultati(List<Zivotinja> zivotinje) {
-        rezultati = List.copyOf(zivotinje);
-        tabela.clearSelection();
-        DefaultTableModel model = (DefaultTableModel) tabela.getModel();
-        model.setRowCount(0);
-        for (Zivotinja zivotinja : rezultati) {
-            model.addRow(new Object[] {
-                zivotinja.getIdZivotinja(), zivotinja.getIme(), zivotinja.getGodRodjenja(),
-                zivotinja.getPol(), zivotinja.getBrojMikrocipa(), zivotinja.getRasa(),
-                zivotinja.getVrsta() == null ? null : zivotinja.getVrsta().getIdVrsta()
-            });
-        }
+        tblSearchResults.clearSelection();
+        modelTabele.setRedovi(zivotinje);
     }
 
     private void otvoriPretragu() {
@@ -68,9 +56,9 @@ public class ZivotinjaPanel extends javax.swing.JPanel {
     }
 
     private void otvoriIzabranuZivotinju() {
-        int red = tabela.getSelectedRow();
+        int red = tblSearchResults.getSelectedRow();
         if (red >= 0) {
-            Zivotinja izabrana = rezultati.get(tabela.convertRowIndexToModel(red));
+            Zivotinja izabrana = modelTabele.getRed(tblSearchResults.convertRowIndexToModel(red));
             prikazi(new ZivotinjaDetaljiForm(DetaljiFormMode.ZAPIS, izabrana));
         }
     }
@@ -108,71 +96,94 @@ public class ZivotinjaPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
-        pnlPretraga = new javax.swing.JPanel();
-        lblNaslov = new javax.swing.JLabel();
-        btnPodesi = new javax.swing.JButton();
-        btnPretrazi = new javax.swing.JButton();
-        lblKriterijum = new javax.swing.JLabel();
-        scrollTabela = new javax.swing.JScrollPane();
-        tabela = new javax.swing.JTable();
-        pnlDugmad = new javax.swing.JPanel();
-        btnNova = new javax.swing.JButton();
-        btnDetalji = new javax.swing.JButton();
-
-        jLabel1.setText("jLabel1");
+        lblTitle = new javax.swing.JLabel();
+        btnDetails = new javax.swing.JButton();
+        btnCreate = new javax.swing.JButton();
+        btnSeatch = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblSearchResults = new javax.swing.JTable();
+        jLabel2 = new javax.swing.JLabel();
+        btnDelete = new javax.swing.JButton();
+        btnSeatch1 = new javax.swing.JButton();
 
         setPreferredSize(new java.awt.Dimension(650, 400));
-        setLayout(new java.awt.BorderLayout());
+        lblTitle.setText("Prikaz svih životinja");
+        btnDetails.setText("Detalji");
+        btnCreate.setText("Nova");
+        btnCreate.setEnabled(false);
+        btnSeatch.setText("Podesi");
+        btnSeatch.addActionListener(this::btnSeatchActionPerformed);
+        tblSearchResults.setModel(modelTabele);
+        jScrollPane1.setViewportView(tblSearchResults);
+        jLabel2.setText("Podešavanja pretrage :");
+        btnDelete.setText("Obriši");
+        btnDelete.setEnabled(false);
+        btnSeatch1.setText("Pretraži");
+        btnSeatch1.setEnabled(false);
 
-        pnlPretraga.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEADING));
-
-        lblNaslov.setText("Životinje");
-        pnlPretraga.add(lblNaslov);
-
-        btnPodesi.setText("Podesi");
-        pnlPretraga.add(btnPodesi);
-
-        btnPretrazi.setText("Pretraži");
-        pnlPretraga.add(btnPretrazi);
-        pnlPretraga.add(lblKriterijum);
-
-        add(pnlPretraga, java.awt.BorderLayout.NORTH);
-
-        tabela.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-
-            },
-            new String [] {
-                "ID", "Ime", "Godina rođenja", "Pol", "Broj mikročipa", "Rasa", "ID vrste"
-            }
-        ));
-        scrollTabela.setViewportView(tabela);
-
-        add(scrollTabela, java.awt.BorderLayout.CENTER);
-
-        pnlDugmad.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.TRAILING));
-
-        btnNova.setText("Nova");
-        pnlDugmad.add(btnNova);
-
-        btnDetalji.setText("Detalji");
-        pnlDugmad.add(btnDetalji);
-
-        add(pnlDugmad, java.awt.BorderLayout.SOUTH);
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(23, 23, 23)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblTitle)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel2)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnSeatch)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnSeatch1)))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 625, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(btnCreate)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnDetails)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnDelete)))
+                .addGap(11, 11, 11))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addComponent(lblTitle)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(btnSeatch)
+                    .addComponent(btnSeatch1))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 294, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnDetails)
+                    .addComponent(btnCreate)
+                    .addComponent(btnDelete))
+                .addGap(15, 15, 15))
+        );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnSeatchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSeatchActionPerformed
+        otvoriPretragu();
+    }//GEN-LAST:event_btnSeatchActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnDetalji;
-    private javax.swing.JButton btnNova;
-    private javax.swing.JButton btnPodesi;
-    private javax.swing.JButton btnPretrazi;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel lblKriterijum;
-    private javax.swing.JLabel lblNaslov;
-    private javax.swing.JPanel pnlDugmad;
-    private javax.swing.JPanel pnlPretraga;
-    private javax.swing.JScrollPane scrollTabela;
-    private javax.swing.JTable tabela;
+    private javax.swing.JButton btnCreate;
+    private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnDetails;
+    private javax.swing.JButton btnSeatch;
+    private javax.swing.JButton btnSeatch1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblTitle;
+    private javax.swing.JTable tblSearchResults;
     // End of variables declaration//GEN-END:variables
 }

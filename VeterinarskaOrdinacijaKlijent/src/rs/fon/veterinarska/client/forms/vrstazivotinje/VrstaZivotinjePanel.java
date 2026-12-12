@@ -7,7 +7,10 @@ package rs.fon.veterinarska.client.forms.vrstazivotinje;
 import javax.swing.WindowConstants;
 import javax.swing.plaf.basic.BasicInternalFrameTitlePane;
 import rs.fon.veterinarska.client.controller.UIController;
-import rs.fon.veterinarska.client.forms.components.DetaljiFormMode;
+import rs.fon.veterinarska.client.common.components.DetaljiFormMode;
+import rs.fon.veterinarska.client.common.components.UcitavanjeListe;
+import rs.fon.veterinarska.client.common.tablemodel.VrstaZivotinjeTableModel;
+import rs.fon.veterinarska.common.constants.Operations;
 import rs.fon.veterinarska.common.domain.VrstaZivotinje;
 
 /**
@@ -27,6 +30,10 @@ public class VrstaZivotinjePanel extends javax.swing.JPanel {
     
     public VrstaZivotinjePanel() {
         initComponents();
+        var model = new VrstaZivotinjeTableModel();
+        tblSearchResults.setModel(model);
+        UcitavanjeListe.ucitajPriPrikazu(this, model, VrstaZivotinje.class,
+                Operations.VRATI_LISTU_SVIH_VRSTA_ZIVOTINJA);
     }
 
     /**
@@ -53,8 +60,10 @@ public class VrstaZivotinjePanel extends javax.swing.JPanel {
         lblTitle.setText("Prikaz svih vrsta zivotinja");
 
         btnDetails.setText("Detalji");
+        btnDetails.setEnabled(false);
 
         btnCreate.setText("Nova");
+        btnCreate.setEnabled(false);
 
         btnSeatch.setText("Podesi");
         btnSeatch.addActionListener(this::btnSeatchActionPerformed);
@@ -75,9 +84,10 @@ public class VrstaZivotinjePanel extends javax.swing.JPanel {
         jLabel2.setText("Podesavanja pretrage :");
 
         btnDelete.setText("Obrisi");
+        btnDelete.setEnabled(false);
 
         btnSeatch1.setText("Pretrazi");
-        btnSeatch1.addActionListener(this::btnSeatch1ActionPerformed);
+        btnSeatch1.setEnabled(false);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -137,11 +147,6 @@ public class VrstaZivotinjePanel extends javax.swing.JPanel {
         }
         vrstaKriterijumForm.setVisible(true);
     }//GEN-LAST:event_btnSeatchActionPerformed
-
-    private void btnSeatch1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSeatch1ActionPerformed
-        // TODO add your handling code here:
-        System.out.println("Pretraga po :" + vrstaKriterijum.toString());
-    }//GEN-LAST:event_btnSeatch1ActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCreate;

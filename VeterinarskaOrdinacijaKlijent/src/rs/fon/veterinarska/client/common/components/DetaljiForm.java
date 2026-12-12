@@ -2,9 +2,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package rs.fon.veterinarska.client.forms.components;
+package rs.fon.veterinarska.client.common.components;
 
 import java.awt.BorderLayout;
+import java.awt.event.ActionListener;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import rs.fon.veterinarska.common.domain.VeterinarskaUsluga;
@@ -34,21 +35,21 @@ public abstract class DetaljiForm extends JFrame {
         JPanel actions = switch (mode) {
             case PRETRAGA -> {
                 var panel = new DetaljiSearchActions();
-                panel.addApplyActionsListener(e -> apply.run());
-                panel.addCancelActionsListener(e -> cancel.run());
+                panel.addApplyActionsListener(listener(apply));
+                panel.addCancelActionsListener(listener(cancel));
                 yield panel;
             }
             case ZAPIS -> {
                 var panel = new DetaljiEditActions();
-                panel.addChangeActionsListener(e -> change.run());
-                panel.addDeleteActionsListener(e -> delete.run());
-                panel.addCancelActionsListener(e -> cancel.run());
+                panel.addChangeActionsListener(listener(change));
+                panel.addDeleteActionsListener(listener(delete));
+                panel.addCancelActionsListener(listener(cancel));
                 yield panel;
             }
             case KREIRANJE -> {
                 var panel = new DetaljiAddActions();
-                panel.addSaveActionsListener(e -> save.run());
-                panel.addCancelActionsListener(e -> cancel.run());
+                panel.addSaveActionsListener(listener(save));
+                panel.addCancelActionsListener(listener(cancel));
                 yield panel;
             }
         };
@@ -56,6 +57,10 @@ public abstract class DetaljiForm extends JFrame {
         pnlActions.add(actions, BorderLayout.CENTER);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
 //        pack();
+    }
+
+    private static ActionListener listener(Runnable akcija) {
+        return akcija == null ? null : e -> akcija.run();
     }
 
     protected abstract void cancel();

@@ -6,11 +6,11 @@
 package rs.fon.veterinarska.client.forms.usluga;
 
 import java.awt.BorderLayout;
-import rs.fon.veterinarska.client.forms.components.DetaljiAddActions;
-import rs.fon.veterinarska.client.forms.components.DetaljiEditActions;
-import rs.fon.veterinarska.client.forms.components.DetaljiForm;
-import rs.fon.veterinarska.client.forms.components.DetaljiFormMode;
-import rs.fon.veterinarska.client.forms.components.DetaljiSearchActions;
+import rs.fon.veterinarska.client.common.components.DetaljiAddActions;
+import rs.fon.veterinarska.client.common.components.DetaljiEditActions;
+import rs.fon.veterinarska.client.common.components.DetaljiForm;
+import rs.fon.veterinarska.client.common.components.DetaljiFormMode;
+import rs.fon.veterinarska.client.common.components.DetaljiSearchActions;
 import rs.fon.veterinarska.common.domain.VeterinarskaUsluga;
 
 /**
@@ -32,7 +32,7 @@ public class VeterinarskaUslugaDetaljiForm extends DetaljiForm {
         initComponents();
         this.usluga = usluga;
         initTitle();
-        initDetalji(pnlActions, this::apply, this::save, this::change, this::delete, this::cancel);
+        initDetalji(pnlActions, null, null, null, null, this::cancel);
     }
     
     private void initTitle() {
@@ -50,8 +50,7 @@ public class VeterinarskaUslugaDetaljiForm extends DetaljiForm {
 
     @Override
     protected void cancel() {
-        System.out.println("Cancel");
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        dispose();
     }
     
     

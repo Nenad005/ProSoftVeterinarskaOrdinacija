@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.Objects;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
-import rs.fon.veterinarska.client.forms.components.DetaljiForm;
-import rs.fon.veterinarska.client.forms.components.DetaljiFormMode;
+import rs.fon.veterinarska.client.common.components.DetaljiForm;
+import rs.fon.veterinarska.client.common.components.DetaljiFormMode;
 import rs.fon.veterinarska.common.domain.Pol;
 import rs.fon.veterinarska.common.domain.VrstaZivotinje;
 import rs.fon.veterinarska.common.domain.Zivotinja;
@@ -45,7 +45,7 @@ public class ZivotinjaDetaljiForm extends DetaljiForm {
             tfRasa.setEnabled(false);
         }
 
-        initDetalji(pnlActions, this::apply, this::save, this::change, this::delete, this::cancel);
+        initDetalji(pnlActions, this::apply, null, null, null, this::cancel);
         pack();
     }
 

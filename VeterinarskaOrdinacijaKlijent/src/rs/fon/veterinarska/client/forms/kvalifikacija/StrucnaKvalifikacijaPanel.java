@@ -4,7 +4,10 @@
  */
 package rs.fon.veterinarska.client.forms.kvalifikacija;
 
-import rs.fon.veterinarska.client.controller.UIController;
+import rs.fon.veterinarska.client.common.components.UcitavanjeListe;
+import rs.fon.veterinarska.client.common.tablemodel.StrucnaKvalifikacijaTableModel;
+import rs.fon.veterinarska.common.constants.Operations;
+import rs.fon.veterinarska.common.domain.StrucnaKvalifikacija;
 
 /**
  *
@@ -16,10 +19,14 @@ public class StrucnaKvalifikacijaPanel extends javax.swing.JPanel {
     /**
      * Creates new form StrucnaKvalifikacijaPanel
      */
-    private final UIController controller = UIController.getInstance();
-    
     public StrucnaKvalifikacijaPanel() {
         initComponents();
+        var model = new StrucnaKvalifikacijaTableModel();
+        tblSearchResults.setModel(model);
+        UcitavanjeListe.ucitajPriPrikazu(this, model, StrucnaKvalifikacija.class,
+                Operations.VRATI_LISTU_SVIH_STRUCNIH_KVALIFIKACIJA);
+        btnSeatch1.addActionListener(e -> UcitavanjeListe.ucitaj(this, model,
+                StrucnaKvalifikacija.class, Operations.VRATI_LISTU_SVIH_STRUCNIH_KVALIFIKACIJA));
     }
 
     /**
@@ -31,31 +38,89 @@ public class StrucnaKvalifikacijaPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
+        lblTitle = new javax.swing.JLabel();
+        btnDetails = new javax.swing.JButton();
+        btnCreate = new javax.swing.JButton();
+        btnSeatch = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblSearchResults = new javax.swing.JTable();
+        jLabel2 = new javax.swing.JLabel();
+        btnDelete = new javax.swing.JButton();
+        btnSeatch1 = new javax.swing.JButton();
 
         setPreferredSize(new java.awt.Dimension(650, 400));
-
-        jLabel1.setText("Ovde ce se rsaditi sa kvalifikacijama");
+        lblTitle.setText("Prikaz svih stručnih kvalifikacija");
+        btnDetails.setText("Detalji");
+        btnCreate.setText("Nova");
+        btnSeatch.setText("Podesi");
+        jScrollPane1.setViewportView(tblSearchResults);
+        jLabel2.setText("Podešavanja pretrage :");
+        btnDelete.setText("Obriši");
+        btnDelete.setEnabled(false);
+        btnDetails.setEnabled(false);
+        btnCreate.setEnabled(false);
+        btnSeatch.setEnabled(false);
+        btnSeatch1.setText("Pretraži");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(221, Short.MAX_VALUE)
-                .addComponent(jLabel1)
-                .addGap(213, 213, 213))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(23, 23, 23)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblTitle)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel2)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnSeatch)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnSeatch1)))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 625, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(btnCreate)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnDetails)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnDelete)))
+                .addGap(11, 11, 11))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(179, 179, 179)
-                .addComponent(jLabel1)
-                .addContainerGap(204, Short.MAX_VALUE))
+                .addGap(22, 22, 22)
+                .addComponent(lblTitle)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(btnSeatch)
+                    .addComponent(btnSeatch1))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 294, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnDetails)
+                    .addComponent(btnCreate)
+                    .addComponent(btnDelete))
+                .addGap(15, 15, 15))
         );
     }// </editor-fold>//GEN-END:initComponents
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JButton btnCreate;
+    private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnDetails;
+    private javax.swing.JButton btnSeatch;
+    private javax.swing.JButton btnSeatch1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblTitle;
+    private javax.swing.JTable tblSearchResults;
     // End of variables declaration//GEN-END:variables
 }

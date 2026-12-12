@@ -18,11 +18,13 @@ public class ClientForm extends javax.swing.JFrame {
      */
     public ClientForm() {
         initComponents();
+        showCard("izvestaji", "Izveštaji o pregledima");
     }
 
-    private void showCard(String name) {
+    private void showCard(String name, String title) {
         java.awt.CardLayout layout = (java.awt.CardLayout) getContentPane().getLayout();
         layout.show(getContentPane(), name);
+        setTitle(title);
     }
 
     /**
@@ -135,35 +137,35 @@ public class ClientForm extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void miUslugeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miUslugeActionPerformed
-        showCard("usluge");
+        showCard("usluge", "Veterinarske usluge");
     }//GEN-LAST:event_miUslugeActionPerformed
 
     private void miVrsteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miVrsteActionPerformed
-        showCard("vrste");
+        showCard("vrste", "Vrste životinja");
     }//GEN-LAST:event_miVrsteActionPerformed
 
     private void miIzvestajiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miIzvestajiActionPerformed
-        showCard("izvestaji");
+        showCard("izvestaji", "Izveštaji o pregledima");
     }//GEN-LAST:event_miIzvestajiActionPerformed
 
     private void miVeterinariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miVeterinariActionPerformed
-        showCard("veterinari");
+        showCard("veterinari", "Veterinari");
     }//GEN-LAST:event_miVeterinariActionPerformed
 
     private void miZivotinjeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miZivotinjeActionPerformed
-        showCard("zivotinje");
+        showCard("zivotinje", "Životinje");
     }//GEN-LAST:event_miZivotinjeActionPerformed
 
     private void miKvalifikacijeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miKvalifikacijeActionPerformed
-        showCard("kvalifikacije");
+        showCard("kvalifikacije", "Stručne kvalifikacije");
     }//GEN-LAST:event_miKvalifikacijeActionPerformed
 
     private void miAboutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miAboutActionPerformed
-        showCard("about");
+        showCard("about", "O programu");
     }//GEN-LAST:event_miAboutActionPerformed
 
     private void miPodesavanjaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miPodesavanjaActionPerformed
-        showCard("podesavanja");
+        showCard("podesavanja", "Podešavanja");
     }//GEN-LAST:event_miPodesavanjaActionPerformed
 
     /**

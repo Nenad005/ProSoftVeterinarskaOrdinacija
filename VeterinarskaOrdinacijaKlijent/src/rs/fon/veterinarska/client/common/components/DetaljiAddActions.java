@@ -2,27 +2,24 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-package rs.fon.veterinarska.client.forms.components;
+package rs.fon.veterinarska.client.common.components;
 
 /**
  *
  * @author nenad
  */
-public class DetaljiEditActions extends javax.swing.JPanel {
+public class DetaljiAddActions extends javax.swing.JPanel {
 
     /**
-     * Creates new form DeteljiEditActions
+     * Creates new form DetaljiAddActions
      */
-    public DetaljiEditActions() {
+    public DetaljiAddActions() {
         initComponents();
     }
     
-    public void addDeleteActionsListener(java.awt.event.ActionListener listener) {
-        btnDelete.addActionListener(listener);
-    }
-    
-    public void addChangeActionsListener(java.awt.event.ActionListener listener) {
-        btnChange.addActionListener(listener);
+    public void addSaveActionsListener(java.awt.event.ActionListener listener) {
+        btnSave.setEnabled(listener != null);
+        btnSave.addActionListener(listener);
     }
     
     public void addCancelActionsListener(java.awt.event.ActionListener listener) {
@@ -38,15 +35,12 @@ public class DetaljiEditActions extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        btnChange = new javax.swing.JButton();
-        btnDelete = new javax.swing.JButton();
+        btnSave = new javax.swing.JButton();
         btnCancel = new javax.swing.JButton();
 
-        btnChange.setText("Promeni");
+        btnSave.setText("Sacuvaj");
 
-        btnDelete.setText("Obrisi");
-
-        btnCancel.setText("Zatvori");
+        btnCancel.setText("Otkazi");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -54,9 +48,7 @@ public class DetaljiEditActions extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(btnChange)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnDelete)
+                .addComponent(btnSave)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnCancel)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -66,8 +58,7 @@ public class DetaljiEditActions extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnChange)
-                    .addComponent(btnDelete)
+                    .addComponent(btnSave)
                     .addComponent(btnCancel))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -76,7 +67,6 @@ public class DetaljiEditActions extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancel;
-    private javax.swing.JButton btnChange;
-    private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnSave;
     // End of variables declaration//GEN-END:variables
 }
